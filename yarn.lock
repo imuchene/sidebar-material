@@ -83,6 +83,14 @@
     "@oxc-parser/binding-wasm32-wasi" "0.158.0"
     lmdb "3.5.9"
 
+"@angular/cdk@^22.3.2":
+  version "22.3.2"
+  resolved "https://registry.yarnpkg.com/@angular/cdk/-/cdk-22.3.2.tgz#e83c38595e4d3ae53dde723dd282937be5bc2f76"
+  integrity sha512-lX0S2HLATGJh2zaIZm2eqCgD3/O16QnEs2Jz4AITLAgqTit5xjenqGAuLR+Me48QbPXf3FoDlvh2Hi8DBC37Zw==
+  dependencies:
+    parse5 "^8.0.0"
+    tslib "^2.3.0"
+
 "@angular/cli@^22.1.6":
   version "22.3.0"
   resolved "https://registry.yarnpkg.com/@angular/cli/-/cli-22.3.0.tgz#8971fb1bbe2a92dec04f0392db6009eb7d89f9a0"
@@ -146,6 +154,13 @@
     "@standard-schema/spec" "^1.0.0"
     tslib "^2.3.0"
     zod "^4.0.10"
+
+"@angular/material@^22.3.2":
+  version "22.3.2"
+  resolved "https://registry.yarnpkg.com/@angular/material/-/material-22.3.2.tgz#89acd88d9a50b73210d2413b99f0b60b7d4b7870"
+  integrity sha512-1P1Ofy6Zt8y233w3MnOlvEZoZh3wf8TvgM20tH0QjcYeugferT87CaqOfcQN2RT8GFdaUlpvHzEzSMN6iBgILg==
+  dependencies:
+    tslib "^2.3.0"
 
 "@angular/platform-browser@^22.1.0":
   version "22.3.2"
