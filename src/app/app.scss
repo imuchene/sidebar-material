@@ -84,3 +84,43 @@ mat-sidenav-container {
 .video-space {
   margin-right: 10px;
 }
+
+.avatar {
+  margin-top: 16px;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+}
+
+.name {
+  margin-top: 8px;
+  font-weight: bold;
+  color: var(--mat-sys-on-primary-container);
+}
+
+.designation {
+  margin-top: 2px;
+  font-size: 1rem;
+  color: var(--mat-sys-on-primary-container);
+}
+
+.nav-img {
+  width: 200px;
+  margin-right: 14px;
+}
+
+.example-spacer {
+  flex: 1 1 auto;
+}
+
+.example-icon {
+  background-color: var(--mat-sys-primary-container);
+  color: var(--mat-sys-on-primary-container);
+}
+
+@media (max-width: 800px) {
+  .example-icon {
+    display: none;
+}  
+}
+
