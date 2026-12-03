@@ -1,6 +1,55 @@
-<mat-toolbar>Responsive side navigation</mat-toolbar>
+<mat-toolbar>
+  <span class="material-symbols-outlined video-space">explore</span>
+  <span class="example-toolbar">Responsive Side Navigation</span>
+</mat-toolbar>
 <mat-sidenav-container>
-  <mat-sidenav class="mat-elevation-z8" opened mode="side"></mat-sidenav>
+  <mat-sidenav class="mat-elevation-z8" opened mode="side">
+    <mat-nav-list>
+     
+      <mat-list-item>
+        <a class="menu-icons">
+          <mat-icon>house</mat-icon>
+          <span class="example-menu">Home</span>
+        </a>
+      </mat-list-item>
+
+      <mat-list-item>
+        <a class="menu-icons">
+          <mat-icon>person</mat-icon>
+          <span class="example-menu">Profile</span>
+        </a>
+      </mat-list-item>
+
+      <mat-list-item>
+        <a class="menu-icons">
+          <mat-icon>info</mat-icon>
+          <span class="example-menu">Information</span>
+        </a>
+      </mat-list-item>
+
+      <mat-divider></mat-divider>
+
+      <mat-list-item>
+        <a class="menu-icons">
+          <mat-icon>help</mat-icon>
+          <span class="example-menu">Help</span>
+        </a>
+      </mat-list-item>
+
+      <div class="bottom-nav">
+        <mat-divider></mat-divider>
+
+      <mat-list-item>
+        <a class="menu-icons">
+          <mat-icon>settings</mat-icon>
+          <span class="example-menu">Settings</span>
+        </a>
+      </mat-list-item>
+
+      </div>
+
+    </mat-nav-list>
+  </mat-sidenav>
   <mat-sidenav-content> 
     <div class="content mat-elevation-z8">Main content goes here</div>
   </mat-sidenav-content>
