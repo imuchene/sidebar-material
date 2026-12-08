@@ -1,1 +1,19 @@
-<p>chat-bot works!</p>
+<div class="shell">
+  <div class="scroller" #scroller>
+    @for (m of messages(); track $index) {
+      <div class="msg {{ m.role }}">{{ m.content }}</div>
+    }
+    @if (isStreaming() && streaming()) {
+      <div class="msg model streaming">{{ streaming() }}<span class="cursor"></span></div>
+    }
+  </div>
+  <form class="composer" (submit)="$event.preventDefault(); send()">
+    <textarea rows="2" placeholder="Ask Gemini something.." [value]="draft()" (input)="draft.set($any($event.target).value)" (keydown.enter)="$event.preventDefault(); send()"></textarea>
+    @if (isStreaming()) {
+      <button type="button" (click)="stop()">Stop</button>
+    }
+    @else {
+      <button type="submit" [disabled]="!canSend()">Send</button>
+    }
+  </form>
+</div>

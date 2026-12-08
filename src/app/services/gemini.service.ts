@@ -9,7 +9,7 @@ export class GeminiService {
 
   async *stream(history: ChatMessage[], shouldStop: () => boolean = () => false): AsyncGenerator<string>{
     const response = await this.ai.models.generateContentStream({
-      model: 'gemini-2.5-flash',
+      model: 'gemini-3.5-flash-lite',
       contents: history.map((m: ChatMessage) => ({
         role: m.role,
         parts: [{ text: m.content }]
