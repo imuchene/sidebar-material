@@ -1,5 +1,5 @@
-<div class="shell">
-  <div class="scroller" #scroller>
+<div>
+  <div class="scroller" #scroller cdkScrollable>
     @for (m of messages(); track $index) {
       <div class="msg {{ m.role }}">{{ m.content }}</div>
     }

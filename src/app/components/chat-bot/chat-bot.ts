@@ -1,15 +1,16 @@
-import { ChangeDetectionStrategy, Component, computed, effect, ElementRef, inject, signal, viewChild } from '@angular/core';
+import { afterRenderEffect, AfterViewInit, ChangeDetectionStrategy, Component, computed, ElementRef, inject, signal, viewChild } from '@angular/core';
 import { GeminiService } from '../../services/gemini.service';
 import { ChatMessage } from '../../interfaces/chat-message.interface'
+import { CdkScrollable } from '@angular/cdk/scrolling'
 
 @Component({
-  imports: [],
+  imports: [CdkScrollable],
   selector: 'app-chat-bot',
   styleUrl: './chat-bot.scss',
   templateUrl: './chat-bot.html',
   changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class ChatBot {
+export class ChatBot implements AfterViewInit {
   private gemini = inject(GeminiService)
 
   readonly messages = signal<ChatMessage[]>([])
@@ -17,13 +18,22 @@ export class ChatBot {
   readonly streaming = signal('')
   readonly isStreaming = signal(false)
   readonly stopRequested  = signal(false)
+  scrollOffset = signal(0)
+  scrollable = viewChild.required(CdkScrollable)
 
   readonly canSend = computed(() => this.draft().trim().length > 0 && !this.isStreaming())
 
   private scroller = viewChild<ElementRef<HTMLDivElement>>('scroller')
 
+  ngAfterViewInit(): void {
+    const scrollable = this.scrollable()
+    scrollable.elementScrolled().subscribe(() => {
+      this.scrollOffset.set(Math.round(scrollable.measureScrollOffset('top')))
+    })
+  }
+
   constructor(){
-    effect(() => {
+    afterRenderEffect(() => {
       // Read the streaming buffer and message count to re-trigger on ervery update,
       // then scroll to the bottom on the next animation frame
       this.streaming()
