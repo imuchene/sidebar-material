@@ -14,26 +14,26 @@ export const routes: Routes = [
   },
   {
     path: 'home',
-    component: Home
+    component: Home,
   },
   {
     path: 'profile',
-    component: Profile
+    component: Profile,
   },
   {
     path: 'info',
-    component: Info
+    component: Info,
   },
   {
     path: 'chat_bot',
-    component: ChatBot
+    component: ChatBot,
   },
   {
     path: 'settings',
-    component: Settings
+    component: Settings,
   },
   {
     path: '**',
-    component: PageNotFound
-  }
+    component: PageNotFound,
+  },
 ];

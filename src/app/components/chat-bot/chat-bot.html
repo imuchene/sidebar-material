@@ -8,11 +8,16 @@
     }
   </div>
   <form class="composer" (submit)="$event.preventDefault(); send()">
-    <textarea rows="2" placeholder="Ask Gemini something.." [value]="draft()" (input)="draft.set($any($event.target).value)" (keydown.enter)="$event.preventDefault(); send()"></textarea>
+    <textarea
+      rows="2"
+      placeholder="Ask Gemini something.."
+      [value]="draft()"
+      (input)="draft.set($any($event.target).value)"
+      (keydown.enter)="$event.preventDefault(); send()"
+    ></textarea>
     @if (isStreaming()) {
       <button type="button" (click)="stop()">Stop</button>
-    }
-    @else {
+    } @else {
       <button type="submit" [disabled]="!canSend()">Send</button>
     }
   </form>

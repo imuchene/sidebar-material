@@ -1,1 +1,1 @@
-export type ChatRole = 'user' | 'model'
+export type ChatRole = 'user' | 'model';

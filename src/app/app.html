@@ -1,30 +1,43 @@
 <mat-toolbar class="mat-elevation-z8">
   @if (sideNav.mode === 'over') {
     <button matIconButton (click)="sideNav.toggle()" class="nav-button">
-      @if (!sideNav.opened) { <mat-icon>menu</mat-icon> }
-      @if (sideNav.opened) { <mat-icon>close</mat-icon> }
+      @if (!sideNav.opened) {
+        <mat-icon>menu</mat-icon>
+      }
+      @if (sideNav.opened) {
+        <mat-icon>close</mat-icon>
+      }
     </button>
   }
-  <img class="nav-img" src="./images/lockup_angular_gradient_alt01.png?v=1796297375000&size=256" loading="eager"> 
+  <img
+    class="nav-img"
+    src="./images/lockup_angular_gradient_alt01.png?v=1796297375000&size=256"
+    loading="eager"
+  />
   <span class="example-toolbar">Responsive Side Navigation</span>
 
-   <span class="example-spacer"></span>
- 
-    <button matIconButton class="example-icon favorite-icon" aria-label="Example icon-button with heart icon">
-      <mat-icon>favorite</mat-icon>
-    </button>
-    <button matIconButton class="example-icon" aria-label="Example icon-button with share icon">
-      <mat-icon>share</mat-icon>
-    </button>
+  <span class="example-spacer"></span>
 
+  <button
+    matIconButton
+    class="example-icon favorite-icon"
+    aria-label="Example icon-button with heart icon"
+  >
+    <mat-icon>favorite</mat-icon>
+  </button>
+  <button matIconButton class="example-icon" aria-label="Example icon-button with share icon">
+    <mat-icon>share</mat-icon>
+  </button>
 </mat-toolbar>
 <mat-sidenav-container>
   <mat-sidenav #sideNav class="mat-elevation-z8" opened mode="side">
-    <img class="avatar mat-elevation-z8" src="https://gravatar.com/userimage/51989927/721384b8260f6611adbd838b37e036bf.jpeg?v=1796297375000&size=256" />
+    <img
+      class="avatar mat-elevation-z8"
+      src="https://gravatar.com/userimage/51989927/721384b8260f6611adbd838b37e036bf.jpeg?v=1796297375000&size=256"
+    />
     <h4 class="name">Isaiah Muchene</h4>
     <p class="designation">Software Engineer</p>
     <mat-nav-list>
-     
       <mat-list-item>
         <a class="menu-icons" routerLink="/home">
           <mat-icon>house</mat-icon>
@@ -65,18 +78,16 @@
       <div class="bottom-nav">
         <mat-divider></mat-divider>
 
-      <mat-list-item>
-        <a class="menu-icons" routerLink="/settings">
-          <mat-icon>settings</mat-icon>
-          <span class="example-menu">Settings</span>
-        </a>
-      </mat-list-item>
-
+        <mat-list-item>
+          <a class="menu-icons" routerLink="/settings">
+            <mat-icon>settings</mat-icon>
+            <span class="example-menu">Settings</span>
+          </a>
+        </mat-list-item>
       </div>
-
     </mat-nav-list>
   </mat-sidenav>
-  <mat-sidenav-content> 
+  <mat-sidenav-content>
     <div class="content mat-elevation-z8">
       <router-outlet></router-outlet>
     </div>
