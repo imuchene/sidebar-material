@@ -1,0 +1,5 @@
+@use '@angular/material' as mat;
+
+.mat-elevation-z8 {
+  @include mat.elevation(8)
+}
