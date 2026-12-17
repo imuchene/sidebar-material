@@ -1,0 +1,21 @@
+<form>
+  <div>
+    <label for="username">Username</label>
+    <input id="username" type="text" [formField]="registrationForm.username" />
+  </div>
+
+  <div>
+    <label for="age">Age</label>
+    <input id="age" type="number" [formField]="registrationForm.age" />
+  </div>
+
+  <div>
+    <label for="newsletter">Subscribe to newsletter</label>
+    <input id="newsletter" type="checkbox" [formField]="registrationForm.newsletter" />
+  </div>
+  <button type="submit">Register</button>
+</form>
+
+<!--Debug output to see current form data-->
+<pre>{{ registrationModel() | json }}</pre>
+<pre>{{ registrationForm().value() | json }}</pre>
