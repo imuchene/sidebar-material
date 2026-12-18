@@ -1,12 +1,12 @@
 import { TestBed } from '@angular/core/testing';
-import { GeminiService } from './gemini.service';
+import { RegistrationService } from '../registration.service';
 
-describe('Gemini', () => {
-  let service: GeminiService;
+describe('RegistrationService', () => {
+  let service: RegistrationService;
 
   beforeEach(() => {
     TestBed.configureTestingModule({});
-    service = TestBed.inject(GeminiService);
+    service = TestBed.inject(RegistrationService);
   });
 
   it('should be created', () => {

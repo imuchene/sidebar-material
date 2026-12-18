@@ -19,3 +19,17 @@
 <!--Debug output to see current form data-->
 <pre>{{ registrationModel() | json }}</pre>
 <pre>{{ registrationForm().value() | json }}</pre>
+
+<fieldset>
+  <legend>Email Addresses<button type="button" (click)="addEmail()">+</button></legend>
+  <div>
+    @for (emailField of registrationForm.email; track $index) {
+      <div>
+        <div role="group">
+          <input type="email" [formField]="emailField" [aria-label]="'Email ' + $index" />
+          <button type="button" (click)="removeEmail($index)">-</button>
+        </div>
+      </div>
+    }
+  </div>
+</fieldset>
